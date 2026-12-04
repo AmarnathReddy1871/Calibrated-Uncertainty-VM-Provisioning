@@ -1,0 +1,682 @@
+  1,306,019 windows across 1238 machines (318,842 dropped for timestamp gaps = 19.62%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+Evaluated on 20,000 identical test windows
+
+                  model    target      MAE     RMSE       R2
+Attention-BiLSTM (ours) cpu_usage 0.003146 0.018059 0.960078
+Attention-BiLSTM (ours) mem_usage 0.000307 0.001603 0.893708
+Attention-BiLSTM (ours)    net_rx 0.000034 0.000385 0.825101
+      Naive Persistence cpu_usage 0.003938 0.024001 0.929487
+      Naive Persistence mem_usage 0.000402 0.002085 0.820146
+      Naive Persistence    net_rx 0.000041 0.000434 0.777758
+         Moving Average cpu_usage 0.012987 0.054768 0.632821
+         Moving Average mem_usage 0.000768 0.003575 0.471162
+         Moving Average    net_rx 0.000066 0.000547 0.646889
+
+   target  ECE_raw  ECE_recalibrated  coverage95_raw  coverage95_recalibrated  mean_width95
+cpu_usage 0.238068          0.002724         0.63635                  0.94545      0.020001
+mem_usage 0.348973          0.007435         0.36805                  0.93800      0.002345
+   net_rx 0.306015          0.013545         0.55860                  0.94480      0.000122
+Saved forecast figures to results_s42/
+
+All outputs written to results_s42/
+Building windows...
+  6,751,253 windows across 1241 machines (1,043,722 dropped for timestamp gaps = 13.39%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+  1,263,732 windows across 1238 machines (359,430 dropped for timestamp gaps = 22.14%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+  1,306,019 windows across 1238 machines (318,842 dropped for timestamp gaps = 19.62%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+
+=== FINAL COMPARISON (20,000 identical test windows) ===
+                            model    target      MAE     RMSE       R2
+          Attention-BiLSTM (ours) cpu_usage 0.003144 0.018113 0.959838
+          Attention-BiLSTM (ours) mem_usage 0.000305 0.001587 0.895731
+          Attention-BiLSTM (ours)    net_rx 0.000034 0.000387 0.823490
+                Naive Persistence cpu_usage 0.003938 0.024001 0.929487
+                Naive Persistence mem_usage 0.000402 0.002085 0.820146
+                Naive Persistence    net_rx 0.000041 0.000434 0.777758
+                   Moving Average cpu_usage 0.012987 0.054768 0.632821
+                   Moving Average mem_usage 0.000768 0.003575 0.471162
+                   Moving Average    net_rx 0.000066 0.000547 0.646889
+                    Random Forest cpu_usage 0.003959 0.022018 0.940652
+                    Random Forest mem_usage 0.000339 0.001648 0.887583
+                    Random Forest    net_rx 0.000038 0.000441 0.770695
+          Hist. Gradient Boosting cpu_usage 0.003850 0.021681 0.942459
+          Hist. Gradient Boosting mem_usage 0.000324 0.001650 0.887377
+          Hist. Gradient Boosting    net_rx 0.000037 0.000432 0.780193
+Vanilla BiLSTM (no attn, no skip) cpu_usage 0.003050 0.017271 0.963487
+Vanilla BiLSTM (no attn, no skip) mem_usage 0.000304 0.001595 0.894719
+Vanilla BiLSTM (no attn, no skip)    net_rx 0.000033 0.000370 0.838499
+  Attn-BiLSTM, no skip (ablation) cpu_usage 0.003128 0.018113 0.959836
+  Attn-BiLSTM, no skip (ablation) mem_usage 0.000302 0.001552 0.900368
+  Attn-BiLSTM, no skip (ablation)    net_rx 0.000036 0.000411 0.800834
+                            BiGRU cpu_usage 0.003148 0.018211 0.959402
+                            BiGRU mem_usage 0.000301 0.001550 0.900606
+                            BiGRU    net_rx 0.000034 0.000380 0.830141
+                              MLP cpu_usage 0.003478 0.020033 0.950874
+                              MLP mem_usage 0.000315 0.001643 0.888244
+                              MLP    net_rx 0.000034 0.000381 0.829277
+
+=== Our advantage over each model (machine-level bootstrap, 95% CI) ===
+(a CI that excludes 0 means the gap is not explained by chance)
+                           versus    target  R2_gain_mean  R2_gain_CI95_low  R2_gain_CI95_high
+                Naive Persistence cpu_usage      0.030349          0.015359           0.045885
+                Naive Persistence mem_usage      0.075504          0.035949           0.128095
+                Naive Persistence    net_rx      0.058177          0.009443           0.140126
+                   Moving Average cpu_usage      0.327636          0.292474           0.365414
+                   Moving Average mem_usage      0.427062          0.365575           0.490893
+                   Moving Average    net_rx      0.195917          0.058819           0.414688
+                    Random Forest cpu_usage      0.019091          0.007525           0.030782
+                    Random Forest mem_usage      0.008047         -0.008989           0.024046
+                    Random Forest    net_rx      0.053000          0.005637           0.102112
+          Hist. Gradient Boosting cpu_usage      0.017281          0.009251           0.025549
+          Hist. Gradient Boosting mem_usage      0.008317         -0.005652           0.021843
+          Hist. Gradient Boosting    net_rx      0.035136         -0.032325           0.076709
+Vanilla BiLSTM (no attn, no skip) cpu_usage     -0.003632         -0.008693           0.000940
+Vanilla BiLSTM (no attn, no skip) mem_usage      0.001079         -0.007325           0.009319
+Vanilla BiLSTM (no attn, no skip)    net_rx     -0.017648         -0.064066           0.006694
+  Attn-BiLSTM, no skip (ablation) cpu_usage      0.000107         -0.004398           0.004344
+  Attn-BiLSTM, no skip (ablation) mem_usage     -0.004823         -0.018469           0.004813
+  Attn-BiLSTM, no skip (ablation)    net_rx      0.028283         -0.004258           0.082168
+                            BiGRU cpu_usage      0.000528         -0.003863           0.004804
+                            BiGRU mem_usage     -0.004958         -0.016977           0.005679
+                            BiGRU    net_rx     -0.007152         -0.043003           0.021889
+                              MLP cpu_usage      0.008833          0.001300           0.016214
+                              MLP mem_usage      0.007669         -0.006303           0.022415
+                              MLP    net_rx     -0.005074         -0.031097           0.026607
+
+Done. See results_s42/final_comparison.* and significance_vs_ours.csv
+  1,306,019 windows across 1238 machines (318,842 dropped for timestamp gaps = 19.62%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+Scheduler evaluated on 20,000 test windows (1117 VMs), horizon = 5 min
+
+=== Named policies ===
+                                policy  wastage  sla_violation  energy
+                   Forecast mean (b=0)  0.00061        0.60975 0.01447
+  Forecast + 50% of 95% margin (b=0.5)  0.00318        0.15630 0.01763
+Forecast at calibrated 95% bound (b=1)  0.00635        0.06280 0.02079
+                    NSGA-II knee point  0.00276        0.12150 0.01686
+             Static per-VM P95 (train)  0.02584        0.18130 0.03950
+             Static per-VM max (train)  0.07880        0.01090 0.09124
+                 Reactive mean + 3*std  0.02096        0.02970 0.03517
+                   Persistence + 3*std  0.02116        0.03405 0.03547
+
+=== Best wastage at equal SLA-violation budget ===
+ sla_budget                                   family setting  wastage  sla_violation  energy
+       0.02 Forecast + calibrated uncertainty (ours)  b=2.20  0.01417        0.01950 0.02836
+       0.02            Reactive rolling mean + k*std   k=3.6  0.02513        0.01985 0.03928
+       0.02                      Persistence + k*std   k=3.6  0.02535        0.01850 0.03959
+       0.02                 Static per-VM percentile   P99.9  0.05666        0.01670 0.06974
+       0.02             NSGA-II front (b_cpu, b_mem)   front  0.01216        0.01995 0.02611
+       0.05 Forecast + calibrated uncertainty (ours)  b=1.20  0.00764        0.04845 0.02205
+       0.05            Reactive rolling mean + k*std   k=2.6  0.01821        0.04320 0.03243
+       0.05                      Persistence + k*std   k=2.8  0.01976        0.04235 0.03410
+       0.05                 Static per-VM percentile   P99.5  0.04346        0.04955 0.05692
+       0.05             NSGA-II front (b_cpu, b_mem)   front  0.00709        0.03750 0.02102
+       0.10 Forecast + calibrated uncertainty (ours)  b=0.75  0.00474        0.09390 0.01921
+       0.10            Reactive rolling mean + k*std   k=1.8  0.01279        0.09435 0.02695
+       0.10                      Persistence + k*std   k=2.2  0.01558        0.09655 0.02999
+       0.10                 Static per-VM percentile     P99  0.03793        0.07645 0.05150
+       0.10             NSGA-II front (b_cpu, b_mem)   front  0.00394        0.07920 0.01813
+
+Saved to results_s42/
+Device=cuda  layers=2  smoke=False  results -> results_s43/
+Building windows...
+  6,751,253 windows across 1241 machines (1,043,722 dropped for timestamp gaps = 13.39%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+  1,263,732 windows across 1238 machines (359,430 dropped for timestamp gaps = 22.14%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+  1,306,019 windows across 1238 machines (318,842 dropped for timestamp gaps = 19.62%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+Trainable parameters: 152,964
+Target scales (median positive value): {'cpu_usage': np.float32(0.0080386), 'mem_usage': np.float32(0.0003333), 'net_rx': np.float32(4.2e-06)}
+[L2] epoch  1/40  train=0.05308  val=0.04376  lr=1.0e-03  99s  *best*
+[L2] epoch  2/40  train=0.04961  val=0.04213  lr=1.0e-03  135s  *best*
+[L2] epoch  3/40  train=0.04775  val=0.04121  lr=1.0e-03  70s  *best*
+[L2] epoch  4/40  train=0.04646  val=0.04031  lr=1.0e-03  59s  *best*
+[L2] epoch  5/40  train=0.04552  val=0.03976  lr=1.0e-03  59s  *best*
+[L2] epoch  6/40  train=0.04507  val=0.03998  lr=1.0e-03  59s
+[L2] epoch  7/40  train=0.04483  val=0.03931  lr=1.0e-03  59s  *best*
+[L2] epoch  8/40  train=0.04417  val=0.03938  lr=1.0e-03  59s
+[L2] epoch  9/40  train=0.04395  val=0.03924  lr=1.0e-03  59s  *best*
+[L2] epoch 10/40  train=0.04394  val=0.03905  lr=1.0e-03  59s  *best*
+[L2] epoch 11/40  train=0.04346  val=0.03910  lr=1.0e-03  59s
+[L2] epoch 12/40  train=0.04339  val=0.03901  lr=1.0e-03  59s  *best*
+[L2] epoch 13/40  train=0.04320  val=0.03878  lr=1.0e-03  59s  *best*
+[L2] epoch 14/40  train=0.04325  val=0.03897  lr=1.0e-03  59s
+[L2] epoch 15/40  train=0.04309  val=0.03864  lr=1.0e-03  59s  *best*
+[L2] epoch 16/40  train=0.04290  val=0.03872  lr=1.0e-03  59s
+[L2] epoch 17/40  train=0.04279  val=0.03862  lr=1.0e-03  59s  *best*
+[L2] epoch 18/40  train=0.04259  val=0.03858  lr=1.0e-03  59s  *best*
+[L2] epoch 19/40  train=0.04268  val=0.03856  lr=1.0e-03  59s  *best*
+[L2] epoch 20/40  train=0.04274  val=0.03858  lr=1.0e-03  59s
+[L2] epoch 21/40  train=0.04214  val=0.03851  lr=1.0e-03  59s  *best*
+[L2] epoch 22/40  train=0.04216  val=0.03837  lr=1.0e-03  59s  *best*
+[L2] epoch 23/40  train=0.04205  val=0.03859  lr=1.0e-03  59s
+[L2] epoch 24/40  train=0.04217  val=0.03863  lr=5.0e-04  59s
+[L2] epoch 25/40  train=0.04139  val=0.03828  lr=5.0e-04  59s  *best*
+[L2] epoch 26/40  train=0.04122  val=0.03818  lr=5.0e-04  59s  *best*
+[L2] epoch 27/40  train=0.04115  val=0.03817  lr=5.0e-04  59s  *best*
+[L2] epoch 28/40  train=0.04109  val=0.03812  lr=5.0e-04  59s  *best*
+[L2] epoch 29/40  train=0.04105  val=0.03802  lr=5.0e-04  59s  *best*
+[L2] epoch 30/40  train=0.04089  val=0.03803  lr=5.0e-04  59s
+[L2] epoch 31/40  train=0.04087  val=0.03794  lr=5.0e-04  59s  *best*
+[L2] epoch 32/40  train=0.04092  val=0.03796  lr=5.0e-04  59s
+[L2] epoch 33/40  train=0.04077  val=0.03802  lr=2.5e-04  59s
+[L2] epoch 34/40  train=0.04036  val=0.03788  lr=2.5e-04  59s  *best*
+[L2] epoch 35/40  train=0.04023  val=0.03777  lr=2.5e-04  59s  *best*
+[L2] epoch 36/40  train=0.04038  val=0.03777  lr=2.5e-04  59s  *best*
+[L2] epoch 37/40  train=0.04003  val=0.03772  lr=2.5e-04  59s  *best*
+[L2] epoch 38/40  train=0.04028  val=0.03776  lr=2.5e-04  59s
+[L2] epoch 39/40  train=0.04011  val=0.03774  lr=1.3e-04  59s
+[L2] epoch 40/40  train=0.03991  val=0.03768  lr=1.3e-04  59s  *best*
+Saved model: forecaster_s43.pt
+
+=== VALIDATION metrics (use these to choose depth) ===
+   target      MAE     RMSE       R2
+cpu_usage 0.002705 0.016140 0.978383
+mem_usage 0.000291 0.001161 0.948460
+   net_rx 0.000027 0.000399 0.791154
+
+=== TEST metrics ===
+   target      MAE     RMSE       R2
+cpu_usage 0.003141 0.018122 0.959796
+mem_usage 0.000303 0.001576 0.897240
+   net_rx 0.000034 0.000385 0.825303
+
+Calibration error (mean |coverage - nominal|, test): raw=0.305  recalibrated=0.009
+Saved forecast figures to results_s43/
+
+Next: python evaluate_and_compare.py
+  1,306,019 windows across 1238 machines (318,842 dropped for timestamp gaps = 19.62%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+Evaluated on 20,000 identical test windows
+
+                  model    target      MAE     RMSE       R2
+Attention-BiLSTM (ours) cpu_usage 0.003129 0.018034 0.960186
+Attention-BiLSTM (ours) mem_usage 0.000303 0.001570 0.897927
+Attention-BiLSTM (ours)    net_rx 0.000034 0.000384 0.826568
+      Naive Persistence cpu_usage 0.003938 0.024001 0.929487
+      Naive Persistence mem_usage 0.000402 0.002085 0.820146
+      Naive Persistence    net_rx 0.000041 0.000434 0.777758
+         Moving Average cpu_usage 0.012987 0.054768 0.632821
+         Moving Average mem_usage 0.000768 0.003575 0.471162
+         Moving Average    net_rx 0.000066 0.000547 0.646889
+
+   target  ECE_raw  ECE_recalibrated  coverage95_raw  coverage95_recalibrated  mean_width95
+cpu_usage 0.214298          0.005327         0.66335                  0.94335      0.018607
+mem_usage 0.350975          0.008553         0.36520                  0.93875      0.002296
+   net_rx 0.318515          0.013047         0.53790                  0.94615      0.000124
+Saved forecast figures to results_s43/
+
+All outputs written to results_s43/
+Building windows...
+  6,751,253 windows across 1241 machines (1,043,722 dropped for timestamp gaps = 13.39%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+  1,263,732 windows across 1238 machines (359,430 dropped for timestamp gaps = 22.14%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+  1,306,019 windows across 1238 machines (318,842 dropped for timestamp gaps = 19.62%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+
+=== Random Forest ===
+
+=== Histogram Gradient Boosting ===
+
+=== Vanilla BiLSTM (no attn, no skip)  (144,643 parameters) ===
+[vanilla_bilstm] epoch  1/40  train=0.05370  val=0.04413  lr=1.0e-03  124s  *best*
+[vanilla_bilstm] epoch  2/40  train=0.05012  val=0.04258  lr=1.0e-03  95s  *best*
+[vanilla_bilstm] epoch  3/40  train=0.04821  val=0.04172  lr=1.0e-03  104s  *best*
+[vanilla_bilstm] epoch  4/40  train=0.04705  val=0.04094  lr=1.0e-03  113s  *best*
+[vanilla_bilstm] epoch  5/40  train=0.04602  val=0.04027  lr=1.0e-03  63s  *best*
+[vanilla_bilstm] epoch  6/40  train=0.04547  val=0.04013  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch  7/40  train=0.04515  val=0.03976  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch  8/40  train=0.04449  val=0.03961  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch  9/40  train=0.04427  val=0.03937  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch 10/40  train=0.04430  val=0.03926  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch 11/40  train=0.04383  val=0.03900  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch 12/40  train=0.04370  val=0.03913  lr=1.0e-03  53s
+[vanilla_bilstm] epoch 13/40  train=0.04357  val=0.03905  lr=5.0e-04  53s
+[vanilla_bilstm] epoch 14/40  train=0.04287  val=0.03866  lr=5.0e-04  53s  *best*
+[vanilla_bilstm] epoch 15/40  train=0.04273  val=0.03869  lr=5.0e-04  53s
+[vanilla_bilstm] epoch 16/40  train=0.04246  val=0.03856  lr=5.0e-04  53s  *best*
+[vanilla_bilstm] epoch 17/40  train=0.04239  val=0.03853  lr=5.0e-04  53s  *best*
+[vanilla_bilstm] epoch 18/40  train=0.04223  val=0.03858  lr=5.0e-04  53s
+[vanilla_bilstm] epoch 19/40  train=0.04223  val=0.03839  lr=5.0e-04  53s  *best*
+[vanilla_bilstm] epoch 20/40  train=0.04232  val=0.03850  lr=5.0e-04  53s
+[vanilla_bilstm] epoch 21/40  train=0.04171  val=0.03843  lr=2.5e-04  53s
+[vanilla_bilstm] epoch 22/40  train=0.04149  val=0.03817  lr=2.5e-04  53s  *best*
+[vanilla_bilstm] epoch 23/40  train=0.04130  val=0.03827  lr=2.5e-04  53s
+[vanilla_bilstm] epoch 24/40  train=0.04140  val=0.03815  lr=2.5e-04  53s  *best*
+[vanilla_bilstm] epoch 25/40  train=0.04133  val=0.03809  lr=2.5e-04  53s  *best*
+[vanilla_bilstm] epoch 26/40  train=0.04118  val=0.03811  lr=2.5e-04  53s
+[vanilla_bilstm] epoch 27/40  train=0.04115  val=0.03815  lr=1.3e-04  53s
+[vanilla_bilstm] epoch 28/40  train=0.04095  val=0.03797  lr=1.3e-04  53s  *best*
+[vanilla_bilstm] epoch 29/40  train=0.04090  val=0.03799  lr=1.3e-04  53s
+[vanilla_bilstm] epoch 30/40  train=0.04077  val=0.03800  lr=6.3e-05  53s
+[vanilla_bilstm] epoch 31/40  train=0.04078  val=0.03795  lr=6.3e-05  53s  *best*
+[vanilla_bilstm] epoch 32/40  train=0.04078  val=0.03789  lr=6.3e-05  53s  *best*
+[vanilla_bilstm] epoch 33/40  train=0.04067  val=0.03792  lr=6.3e-05  53s
+[vanilla_bilstm] epoch 34/40  train=0.04060  val=0.03793  lr=3.1e-05  53s
+[vanilla_bilstm] epoch 35/40  train=0.04048  val=0.03789  lr=3.1e-05  53s  *best*
+[vanilla_bilstm] epoch 36/40  train=0.04071  val=0.03791  lr=1.6e-05  53s
+[vanilla_bilstm] epoch 37/40  train=0.04042  val=0.03788  lr=1.6e-05  53s  *best*
+[vanilla_bilstm] epoch 38/40  train=0.04065  val=0.03789  lr=1.6e-05  53s
+[vanilla_bilstm] epoch 39/40  train=0.04054  val=0.03789  lr=7.8e-06  53s
+[vanilla_bilstm] epoch 40/40  train=0.04050  val=0.03789  lr=7.8e-06  53s
+
+=== Attn-BiLSTM, no skip (ablation)  (144,772 parameters) ===
+[attn_no_skip] epoch  1/40  train=0.07270  val=0.06079  lr=1.0e-03  55s  *best*
+[attn_no_skip] epoch  2/40  train=0.05824  val=0.04422  lr=1.0e-03  57s  *best*
+[attn_no_skip] epoch  3/40  train=0.04976  val=0.04278  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch  4/40  train=0.04817  val=0.04173  lr=1.0e-03  57s  *best*
+[attn_no_skip] epoch  5/40  train=0.04689  val=0.04085  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch  6/40  train=0.04620  val=0.04056  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch  7/40  train=0.04580  val=0.04009  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch  8/40  train=0.04508  val=0.03997  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch  9/40  train=0.04475  val=0.04009  lr=1.0e-03  58s
+[attn_no_skip] epoch 10/40  train=0.04471  val=0.03956  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 11/40  train=0.04413  val=0.03955  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 12/40  train=0.04401  val=0.03964  lr=1.0e-03  58s
+[attn_no_skip] epoch 13/40  train=0.04380  val=0.03949  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 14/40  train=0.04374  val=0.03923  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 15/40  train=0.04364  val=0.03920  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 16/40  train=0.04340  val=0.03920  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 17/40  train=0.04323  val=0.03897  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 18/40  train=0.04312  val=0.03886  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 19/40  train=0.04309  val=0.03908  lr=1.0e-03  58s
+[attn_no_skip] epoch 20/40  train=0.04313  val=0.03883  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 21/40  train=0.04256  val=0.03865  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 22/40  train=0.04255  val=0.03884  lr=1.0e-03  58s
+[attn_no_skip] epoch 23/40  train=0.04238  val=0.03883  lr=5.0e-04  58s
+[attn_no_skip] epoch 24/40  train=0.04190  val=0.03836  lr=5.0e-04  58s  *best*
+[attn_no_skip] epoch 25/40  train=0.04158  val=0.03832  lr=5.0e-04  58s  *best*
+[attn_no_skip] epoch 26/40  train=0.04155  val=0.03806  lr=5.0e-04  57s  *best*
+[attn_no_skip] epoch 27/40  train=0.04146  val=0.03830  lr=5.0e-04  58s
+[attn_no_skip] epoch 28/40  train=0.04132  val=0.03811  lr=2.5e-04  58s
+[attn_no_skip] epoch 29/40  train=0.04103  val=0.03799  lr=2.5e-04  58s  *best*
+[attn_no_skip] epoch 30/40  train=0.04077  val=0.03793  lr=2.5e-04  58s  *best*
+[attn_no_skip] epoch 31/40  train=0.04086  val=0.03785  lr=2.5e-04  58s  *best*
+[attn_no_skip] epoch 32/40  train=0.04077  val=0.03784  lr=2.5e-04  58s  *best*
+[attn_no_skip] epoch 33/40  train=0.04069  val=0.03789  lr=2.5e-04  58s
+[attn_no_skip] epoch 34/40  train=0.04055  val=0.03790  lr=1.3e-04  58s
+[attn_no_skip] epoch 35/40  train=0.04035  val=0.03784  lr=1.3e-04  58s
+[attn_no_skip] epoch 36/40  train=0.04050  val=0.03775  lr=1.3e-04  58s  *best*
+[attn_no_skip] epoch 37/40  train=0.04021  val=0.03776  lr=1.3e-04  58s
+[attn_no_skip] epoch 38/40  train=0.04045  val=0.03780  lr=6.3e-05  58s
+[attn_no_skip] epoch 39/40  train=0.04018  val=0.03769  lr=6.3e-05  58s  *best*
+[attn_no_skip] epoch 40/40  train=0.04015  val=0.03776  lr=6.3e-05  58s
+
+=== BiGRU  (110,595 parameters) ===
+[bigru] epoch  1/40  train=0.05296  val=0.04331  lr=1.0e-03  50s  *best*
+[bigru] epoch  2/40  train=0.04923  val=0.04160  lr=1.0e-03  50s  *best*
+[bigru] epoch  3/40  train=0.04768  val=0.04127  lr=1.0e-03  50s  *best*
+[bigru] epoch  4/40  train=0.04700  val=0.04056  lr=1.0e-03  50s  *best*
+[bigru] epoch  5/40  train=0.04622  val=0.04029  lr=1.0e-03  50s  *best*
+[bigru] epoch  6/40  train=0.04597  val=0.04015  lr=1.0e-03  50s  *best*
+[bigru] epoch  7/40  train=0.04582  val=0.03986  lr=1.0e-03  50s  *best*
+[bigru] epoch  8/40  train=0.04524  val=0.03990  lr=1.0e-03  50s
+[bigru] epoch  9/40  train=0.04516  val=0.03994  lr=5.0e-04  50s
+[bigru] epoch 10/40  train=0.04459  val=0.03918  lr=5.0e-04  50s  *best*
+[bigru] epoch 11/40  train=0.04392  val=0.03903  lr=5.0e-04  50s  *best*
+[bigru] epoch 12/40  train=0.04392  val=0.03899  lr=5.0e-04  50s  *best*
+[bigru] epoch 13/40  train=0.04381  val=0.03896  lr=5.0e-04  50s  *best*
+[bigru] epoch 14/40  train=0.04380  val=0.03875  lr=5.0e-04  50s  *best*
+[bigru] epoch 15/40  train=0.04377  val=0.03878  lr=5.0e-04  50s
+[bigru] epoch 16/40  train=0.04360  val=0.03873  lr=5.0e-04  50s  *best*
+[bigru] epoch 17/40  train=0.04348  val=0.03859  lr=5.0e-04  50s  *best*
+[bigru] epoch 18/40  train=0.04337  val=0.03858  lr=5.0e-04  50s  *best*
+[bigru] epoch 19/40  train=0.04338  val=0.03871  lr=5.0e-04  50s
+[bigru] epoch 20/40  train=0.04345  val=0.03859  lr=2.5e-04  50s
+[bigru] epoch 21/40  train=0.04253  val=0.03828  lr=2.5e-04  50s  *best*
+[bigru] epoch 22/40  train=0.04248  val=0.03826  lr=2.5e-04  50s  *best*
+[bigru] epoch 23/40  train=0.04229  val=0.03825  lr=2.5e-04  50s  *best*
+[bigru] epoch 24/40  train=0.04251  val=0.03834  lr=2.5e-04  50s
+[bigru] epoch 25/40  train=0.04232  val=0.03827  lr=1.3e-04  50s
+[bigru] epoch 26/40  train=0.04208  val=0.03816  lr=1.3e-04  50s  *best*
+[bigru] epoch 27/40  train=0.04208  val=0.03810  lr=1.3e-04  50s  *best*
+[bigru] epoch 28/40  train=0.04199  val=0.03802  lr=1.3e-04  50s  *best*
+[bigru] epoch 29/40  train=0.04200  val=0.03805  lr=1.3e-04  50s
+[bigru] epoch 30/40  train=0.04186  val=0.03803  lr=6.3e-05  50s
+[bigru] epoch 31/40  train=0.04181  val=0.03798  lr=6.3e-05  50s  *best*
+[bigru] epoch 32/40  train=0.04181  val=0.03796  lr=6.3e-05  50s  *best*
+[bigru] epoch 33/40  train=0.04171  val=0.03800  lr=6.3e-05  50s
+[bigru] epoch 34/40  train=0.04164  val=0.03798  lr=3.1e-05  50s
+[bigru] epoch 35/40  train=0.04148  val=0.03795  lr=3.1e-05  50s  *best*
+[bigru] epoch 36/40  train=0.04179  val=0.03795  lr=3.1e-05  50s  *best*
+[bigru] epoch 37/40  train=0.04142  val=0.03794  lr=3.1e-05  50s  *best*
+[bigru] epoch 38/40  train=0.04167  val=0.03793  lr=3.1e-05  50s  *best*
+[bigru] epoch 39/40  train=0.04150  val=0.03792  lr=3.1e-05  50s  *best*
+[bigru] epoch 40/40  train=0.04150  val=0.03795  lr=3.1e-05  50s
+
+=== MLP  (45,443 parameters) ===
+[mlp] epoch  1/40  train=0.05537  val=0.04437  lr=1.0e-03  23s  *best*
+[mlp] epoch  2/40  train=0.05200  val=0.04355  lr=1.0e-03  23s  *best*
+[mlp] epoch  3/40  train=0.05071  val=0.04359  lr=1.0e-03  23s
+[mlp] epoch  4/40  train=0.05022  val=0.04291  lr=1.0e-03  24s  *best*
+[mlp] epoch  5/40  train=0.04972  val=0.04253  lr=1.0e-03  23s  *best*
+[mlp] epoch  6/40  train=0.04956  val=0.04270  lr=1.0e-03  23s
+[mlp] epoch  7/40  train=0.04954  val=0.04215  lr=1.0e-03  23s  *best*
+[mlp] epoch  8/40  train=0.04895  val=0.04235  lr=1.0e-03  23s
+[mlp] epoch  9/40  train=0.04886  val=0.04243  lr=5.0e-04  24s
+[mlp] epoch 10/40  train=0.04812  val=0.04169  lr=5.0e-04  23s  *best*
+[mlp] epoch 11/40  train=0.04766  val=0.04159  lr=5.0e-04  23s  *best*
+[mlp] epoch 12/40  train=0.04766  val=0.04147  lr=5.0e-04  24s  *best*
+[mlp] epoch 13/40  train=0.04758  val=0.04154  lr=5.0e-04  23s
+[mlp] epoch 14/40  train=0.04762  val=0.04136  lr=5.0e-04  23s  *best*
+[mlp] epoch 15/40  train=0.04744  val=0.04152  lr=5.0e-04  23s
+[mlp] epoch 16/40  train=0.04747  val=0.04161  lr=2.5e-04  23s
+[mlp] epoch 17/40  train=0.04690  val=0.04106  lr=2.5e-04  24s  *best*
+[mlp] epoch 18/40  train=0.04678  val=0.04085  lr=2.5e-04  23s  *best*
+[mlp] epoch 19/40  train=0.04682  val=0.04099  lr=2.5e-04  23s
+[mlp] epoch 20/40  train=0.04681  val=0.04091  lr=1.3e-04  24s
+[mlp] epoch 21/40  train=0.04616  val=0.04086  lr=1.3e-04  23s
+[mlp] epoch 22/40  train=0.04624  val=0.04086  lr=6.3e-05  23s
+[mlp] epoch 23/40  train=0.04595  val=0.04083  lr=6.3e-05  24s  *best*
+[mlp] epoch 24/40  train=0.04622  val=0.04074  lr=6.3e-05  23s  *best*
+[mlp] epoch 25/40  train=0.04606  val=0.04077  lr=6.3e-05  23s
+[mlp] epoch 26/40  train=0.04611  val=0.04076  lr=3.1e-05  23s
+[mlp] epoch 27/40  train=0.04599  val=0.04077  lr=3.1e-05  23s
+[mlp] epoch 28/40  train=0.04587  val=0.04073  lr=3.1e-05  23s  *best*
+[mlp] epoch 29/40  train=0.04601  val=0.04073  lr=3.1e-05  23s  *best*
+[mlp] epoch 30/40  train=0.04592  val=0.04076  lr=3.1e-05  23s
+[mlp] epoch 31/40  train=0.04602  val=0.04074  lr=1.6e-05  23s
+[mlp] epoch 32/40  train=0.04608  val=0.04073  lr=1.6e-05  23s
+[mlp] epoch 33/40  train=0.04594  val=0.04070  lr=1.6e-05  23s  *best*
+[mlp] epoch 34/40  train=0.04574  val=0.04071  lr=1.6e-05  23s
+[mlp] epoch 35/40  train=0.04571  val=0.04069  lr=1.6e-05  23s  *best*
+[mlp] epoch 36/40  train=0.04608  val=0.04071  lr=1.6e-05  23s
+[mlp] epoch 37/40  train=0.04574  val=0.04073  lr=7.8e-06  23s
+[mlp] epoch 38/40  train=0.04602  val=0.04070  lr=7.8e-06  23s
+[mlp] epoch 39/40  train=0.04579  val=0.04071  lr=3.9e-06  23s
+[mlp] epoch 40/40  train=0.04573  val=0.04070  lr=3.9e-06  23s
+[mlp] early stopping (no val improvement for 5 epochs)
+
+=== FINAL COMPARISON (20,000 identical test windows) ===
+                            model    target      MAE     RMSE       R2
+          Attention-BiLSTM (ours) cpu_usage 0.003136 0.018069 0.960031
+          Attention-BiLSTM (ours) mem_usage 0.000303 0.001574 0.897447
+          Attention-BiLSTM (ours)    net_rx 0.000034 0.000382 0.827870
+                Naive Persistence cpu_usage 0.003938 0.024001 0.929487
+                Naive Persistence mem_usage 0.000402 0.002085 0.820146
+                Naive Persistence    net_rx 0.000041 0.000434 0.777758
+                   Moving Average cpu_usage 0.012987 0.054768 0.632821
+                   Moving Average mem_usage 0.000768 0.003575 0.471162
+                   Moving Average    net_rx 0.000066 0.000547 0.646889
+                    Random Forest cpu_usage 0.003806 0.021258 0.944680
+                    Random Forest mem_usage 0.000342 0.001653 0.886932
+                    Random Forest    net_rx 0.000041 0.000511 0.692319
+          Hist. Gradient Boosting cpu_usage 0.003818 0.021542 0.943195
+          Hist. Gradient Boosting mem_usage 0.000326 0.001647 0.887751
+          Hist. Gradient Boosting    net_rx 0.000038 0.000439 0.773087
+Vanilla BiLSTM (no attn, no skip) cpu_usage 0.003091 0.017780 0.961300
+Vanilla BiLSTM (no attn, no skip) mem_usage 0.000303 0.001529 0.903305
+Vanilla BiLSTM (no attn, no skip)    net_rx 0.000034 0.000385 0.825660
+  Attn-BiLSTM, no skip (ablation) cpu_usage 0.003110 0.017491 0.962548
+  Attn-BiLSTM, no skip (ablation) mem_usage 0.000300 0.001532 0.902832
+  Attn-BiLSTM, no skip (ablation)    net_rx 0.000034 0.000382 0.828207
+                            BiGRU cpu_usage 0.003161 0.017754 0.961415
+                            BiGRU mem_usage 0.000303 0.001530 0.903149
+                            BiGRU    net_rx 0.000034 0.000376 0.833788
+                              MLP cpu_usage 0.003440 0.019813 0.951944
+                              MLP mem_usage 0.000317 0.001623 0.891050
+                              MLP    net_rx 0.000035 0.000404 0.807386
+
+=== Our advantage over each model (machine-level bootstrap, 95% CI) ===
+(a CI that excludes 0 means the gap is not explained by chance)
+                           versus    target  R2_gain_mean  R2_gain_CI95_low  R2_gain_CI95_high
+                Naive Persistence cpu_usage      0.029836          0.015209           0.043786
+                Naive Persistence mem_usage      0.078234          0.038084           0.132183
+                Naive Persistence    net_rx      0.061595          0.009725           0.164809
+                   Moving Average cpu_usage      0.328170          0.289529           0.364583
+                   Moving Average mem_usage      0.427088          0.362595           0.487331
+                   Moving Average    net_rx      0.202443          0.081430           0.408596
+                    Random Forest cpu_usage      0.014958          0.004470           0.025265
+                    Random Forest mem_usage      0.010760         -0.002572           0.023717
+                    Random Forest    net_rx      0.132310          0.054435           0.190663
+          Hist. Gradient Boosting cpu_usage      0.016629          0.009409           0.024153
+          Hist. Gradient Boosting mem_usage      0.010116         -0.002859           0.023309
+          Hist. Gradient Boosting    net_rx      0.057193          0.001287           0.129304
+Vanilla BiLSTM (no attn, no skip) cpu_usage     -0.001369         -0.005352           0.002611
+Vanilla BiLSTM (no attn, no skip) mem_usage     -0.005918         -0.017660           0.003536
+Vanilla BiLSTM (no attn, no skip)    net_rx      0.001862         -0.023725           0.029962
+  Attn-BiLSTM, no skip (ablation) cpu_usage     -0.002504         -0.006275           0.001385
+  Attn-BiLSTM, no skip (ablation) mem_usage     -0.005340         -0.018879           0.008002
+  Attn-BiLSTM, no skip (ablation)    net_rx     -0.000926         -0.024529           0.016881
+                            BiGRU cpu_usage     -0.001473         -0.005680           0.002889
+                            BiGRU mem_usage     -0.005828         -0.016455           0.002805
+                            BiGRU    net_rx     -0.007760         -0.033187           0.007538
+                              MLP cpu_usage      0.007737          0.000978           0.015084
+                              MLP mem_usage      0.006495         -0.006013           0.019694
+                              MLP    net_rx      0.026385         -0.016454           0.103676
+
+Done. See results_s43/final_comparison.* and significance_vs_ours.csv
+  1,306,019 windows across 1238 machines (318,842 dropped for timestamp gaps = 19.62%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+Scheduler evaluated on 20,000 test windows (1117 VMs), horizon = 5 min
+
+=== Named policies ===
+                                policy  wastage  sla_violation  energy
+                   Forecast mean (b=0)  0.00057        0.62500 0.01441
+  Forecast + 50% of 95% margin (b=0.5)  0.00293        0.15805 0.01737
+Forecast at calibrated 95% bound (b=1)  0.00588        0.06535 0.02032
+                    NSGA-II knee point  0.00287        0.12155 0.01719
+             Static per-VM P95 (train)  0.02584        0.18130 0.03950
+             Static per-VM max (train)  0.07880        0.01090 0.09124
+                 Reactive mean + 3*std  0.02096        0.02970 0.03517
+                   Persistence + 3*std  0.02116        0.03405 0.03547
+
+=== Best wastage at equal SLA-violation budget ===
+ sla_budget                                   family setting  wastage  sla_violation  energy
+       0.02 Forecast + calibrated uncertainty (ours)  b=2.25  0.01353        0.01945 0.02771
+       0.02            Reactive rolling mean + k*std   k=3.6  0.02513        0.01985 0.03928
+       0.02                      Persistence + k*std   k=3.6  0.02535        0.01850 0.03959
+       0.02                 Static per-VM percentile   P99.9  0.05666        0.01670 0.06974
+       0.02             NSGA-II front (b_cpu, b_mem)   front  0.01202        0.01955 0.02600
+       0.05 Forecast + calibrated uncertainty (ours)  b=1.20  0.00709        0.04980 0.02151
+       0.05            Reactive rolling mean + k*std   k=2.6  0.01821        0.04320 0.03243
+       0.05                      Persistence + k*std   k=2.8  0.01976        0.04235 0.03410
+       0.05                 Static per-VM percentile   P99.5  0.04346        0.04955 0.05692
+       0.05             NSGA-II front (b_cpu, b_mem)   front  0.00688        0.03930 0.02076
+       0.10 Forecast + calibrated uncertainty (ours)  b=0.75  0.00439        0.09690 0.01885
+       0.10            Reactive rolling mean + k*std   k=1.8  0.01279        0.09435 0.02695
+       0.10                      Persistence + k*std   k=2.2  0.01558        0.09655 0.02999
+       0.10                 Static per-VM percentile     P99  0.03793        0.07645 0.05150
+       0.10             NSGA-II front (b_cpu, b_mem)   front  0.00353        0.09640 0.01786
+
+Saved to results_s43/
+Device=cuda  layers=2  smoke=False  results -> results_s44/
+Building windows...
+  6,751,253 windows across 1241 machines (1,043,722 dropped for timestamp gaps = 13.39%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+  1,263,732 windows across 1238 machines (359,430 dropped for timestamp gaps = 22.14%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+  1,306,019 windows across 1238 machines (318,842 dropped for timestamp gaps = 19.62%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+Trainable parameters: 152,964
+Target scales (median positive value): {'cpu_usage': np.float32(0.0080386), 'mem_usage': np.float32(0.0003333), 'net_rx': np.float32(4.2e-06)}
+[L2] epoch  1/40  train=0.05273  val=0.04364  lr=1.0e-03  57s  *best*
+[L2] epoch  2/40  train=0.04940  val=0.04230  lr=1.0e-03  59s  *best*
+[L2] epoch  3/40  train=0.04758  val=0.04100  lr=1.0e-03  59s  *best*
+[L2] epoch  4/40  train=0.04620  val=0.04036  lr=1.0e-03  58s  *best*
+[L2] epoch  5/40  train=0.04543  val=0.04003  lr=1.0e-03  59s  *best*
+[L2] epoch  6/40  train=0.04492  val=0.03963  lr=1.0e-03  58s  *best*
+[L2] epoch  7/40  train=0.04438  val=0.03928  lr=1.0e-03  59s  *best*
+[L2] epoch  8/40  train=0.04419  val=0.03916  lr=1.0e-03  59s  *best*
+[L2] epoch  9/40  train=0.04400  val=0.03891  lr=1.0e-03  58s  *best*
+[L2] epoch 10/40  train=0.04362  val=0.03895  lr=1.0e-03  59s
+[L2] epoch 11/40  train=0.04357  val=0.03888  lr=1.0e-03  59s  *best*
+[L2] epoch 12/40  train=0.04317  val=0.03873  lr=1.0e-03  58s  *best*
+[L2] epoch 13/40  train=0.04291  val=0.03875  lr=1.0e-03  58s
+[L2] epoch 14/40  train=0.04298  val=0.03874  lr=5.0e-04  58s
+[L2] epoch 15/40  train=0.04222  val=0.03820  lr=5.0e-04  58s  *best*
+[L2] epoch 16/40  train=0.04188  val=0.03821  lr=5.0e-04  59s
+[L2] epoch 17/40  train=0.04193  val=0.03819  lr=2.5e-04  59s  *best*
+[L2] epoch 18/40  train=0.04122  val=0.03797  lr=2.5e-04  59s  *best*
+[L2] epoch 19/40  train=0.04142  val=0.03793  lr=2.5e-04  59s  *best*
+[L2] epoch 20/40  train=0.04124  val=0.03779  lr=2.5e-04  59s  *best*
+[L2] epoch 21/40  train=0.04089  val=0.03790  lr=2.5e-04  59s
+[L2] epoch 22/40  train=0.04121  val=0.03780  lr=1.3e-04  59s
+[L2] epoch 23/40  train=0.04095  val=0.03767  lr=1.3e-04  59s  *best*
+[L2] epoch 24/40  train=0.04087  val=0.03769  lr=1.3e-04  59s
+[L2] epoch 25/40  train=0.04078  val=0.03771  lr=6.3e-05  59s
+[L2] epoch 26/40  train=0.04068  val=0.03764  lr=6.3e-05  59s  *best*
+[L2] epoch 27/40  train=0.04072  val=0.03766  lr=6.3e-05  59s
+[L2] epoch 28/40  train=0.04058  val=0.03770  lr=3.1e-05  59s
+[L2] epoch 29/40  train=0.04074  val=0.03769  lr=3.1e-05  59s
+[L2] epoch 30/40  train=0.04042  val=0.03762  lr=3.1e-05  59s  *best*
+[L2] epoch 31/40  train=0.04049  val=0.03761  lr=3.1e-05  59s  *best*
+[L2] epoch 32/40  train=0.04053  val=0.03763  lr=3.1e-05  59s
+[L2] epoch 33/40  train=0.04061  val=0.03761  lr=3.1e-05  59s  *best*
+[L2] epoch 34/40  train=0.04055  val=0.03767  lr=3.1e-05  59s
+[L2] epoch 35/40  train=0.04054  val=0.03762  lr=1.6e-05  59s
+[L2] epoch 36/40  train=0.04028  val=0.03761  lr=1.6e-05  59s
+[L2] epoch 37/40  train=0.04051  val=0.03762  lr=7.8e-06  59s
+[L2] epoch 38/40  train=0.04062  val=0.03762  lr=7.8e-06  58s
+[L2] early stopping (no val improvement for 5 epochs)
+Saved model: forecaster_s44.pt
+
+=== VALIDATION metrics (use these to choose depth) ===
+   target      MAE     RMSE       R2
+cpu_usage 0.002708 0.015795 0.979297
+mem_usage 0.000291 0.001181 0.946614
+   net_rx 0.000028 0.000445 0.741162
+
+=== TEST metrics ===
+   target      MAE     RMSE       R2
+cpu_usage 0.003053 0.017371 0.963061
+mem_usage 0.000300 0.001529 0.903221
+   net_rx 0.000033 0.000377 0.832859
+
+Calibration error (mean |coverage - nominal|, test): raw=0.320  recalibrated=0.011
+Saved forecast figures to results_s44/
+
+Next: python evaluate_and_compare.py
+  1,306,019 windows across 1238 machines (318,842 dropped for timestamp gaps = 19.62%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+Evaluated on 20,000 identical test windows
+
+                  model    target      MAE     RMSE       R2
+Attention-BiLSTM (ours) cpu_usage 0.003064 0.017393 0.962967
+Attention-BiLSTM (ours) mem_usage 0.000299 0.001532 0.902900
+Attention-BiLSTM (ours)    net_rx 0.000033 0.000376 0.833403
+      Naive Persistence cpu_usage 0.003938 0.024001 0.929487
+      Naive Persistence mem_usage 0.000402 0.002085 0.820146
+      Naive Persistence    net_rx 0.000041 0.000434 0.777758
+         Moving Average cpu_usage 0.012987 0.054768 0.632821
+         Moving Average mem_usage 0.000768 0.003575 0.471162
+         Moving Average    net_rx 0.000066 0.000547 0.646889
+
+   target  ECE_raw  ECE_recalibrated  coverage95_raw  coverage95_recalibrated  mean_width95
+cpu_usage 0.257965          0.006483         0.57415                  0.94615      0.021304
+mem_usage 0.351458          0.006023         0.36030                  0.93735      0.002363
+   net_rx 0.317915          0.019152         0.53080                  0.94320      0.000113
+Saved forecast figures to results_s44/
+
+All outputs written to results_s44/
+Building windows...
+  6,751,253 windows across 1241 machines (1,043,722 dropped for timestamp gaps = 13.39%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+  1,263,732 windows across 1238 machines (359,430 dropped for timestamp gaps = 22.14%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+  1,306,019 windows across 1238 machines (318,842 dropped for timestamp gaps = 19.62%)
+  WARNING: >5% of windows dropped for gaps -- check timestamps.
+
+=== Random Forest ===
+
+=== Histogram Gradient Boosting ===
+
+=== Vanilla BiLSTM (no attn, no skip)  (144,643 parameters) ===
+[vanilla_bilstm] epoch  1/40  train=0.05343  val=0.04398  lr=1.0e-03  54s  *best*
+[vanilla_bilstm] epoch  2/40  train=0.04974  val=0.04261  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch  3/40  train=0.04800  val=0.04118  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch  4/40  train=0.04669  val=0.04066  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch  5/40  train=0.04582  val=0.04045  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch  6/40  train=0.04526  val=0.03987  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch  7/40  train=0.04471  val=0.03962  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch  8/40  train=0.04456  val=0.03935  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch  9/40  train=0.04434  val=0.03940  lr=1.0e-03  53s
+[vanilla_bilstm] epoch 10/40  train=0.04394  val=0.03900  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch 11/40  train=0.04386  val=0.03898  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch 12/40  train=0.04340  val=0.03913  lr=1.0e-03  53s
+[vanilla_bilstm] epoch 13/40  train=0.04330  val=0.03885  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch 14/40  train=0.04323  val=0.03886  lr=1.0e-03  53s
+[vanilla_bilstm] epoch 15/40  train=0.04312  val=0.03867  lr=1.0e-03  53s  *best*
+[vanilla_bilstm] epoch 16/40  train=0.04292  val=0.03872  lr=1.0e-03  53s
+[vanilla_bilstm] epoch 17/40  train=0.04308  val=0.03880  lr=5.0e-04  53s
+[vanilla_bilstm] epoch 18/40  train=0.04196  val=0.03820  lr=5.0e-04  53s  *best*
+[vanilla_bilstm] epoch 19/40  train=0.04205  val=0.03818  lr=5.0e-04  53s  *best*
+[vanilla_bilstm] epoch 20/40  train=0.04197  val=0.03812  lr=5.0e-04  53s  *best*
+[vanilla_bilstm] epoch 21/40  train=0.04154  val=0.03828  lr=5.0e-04  53s
+[vanilla_bilstm] epoch 22/40  train=0.04184  val=0.03828  lr=2.5e-04  53s
+[vanilla_bilstm] epoch 23/40  train=0.04138  val=0.03792  lr=2.5e-04  53s  *best*
+[vanilla_bilstm] epoch 24/40  train=0.04127  val=0.03802  lr=2.5e-04  53s
+[vanilla_bilstm] epoch 25/40  train=0.04115  val=0.03787  lr=2.5e-04  53s  *best*
+[vanilla_bilstm] epoch 26/40  train=0.04104  val=0.03790  lr=2.5e-04  53s
+[vanilla_bilstm] epoch 27/40  train=0.04112  val=0.03790  lr=1.3e-04  53s
+[vanilla_bilstm] epoch 28/40  train=0.04086  val=0.03779  lr=1.3e-04  53s  *best*
+[vanilla_bilstm] epoch 29/40  train=0.04097  val=0.03787  lr=1.3e-04  53s
+[vanilla_bilstm] epoch 30/40  train=0.04066  val=0.03775  lr=1.3e-04  53s  *best*
+[vanilla_bilstm] epoch 31/40  train=0.04069  val=0.03779  lr=1.3e-04  53s
+[vanilla_bilstm] epoch 32/40  train=0.04070  val=0.03777  lr=6.3e-05  53s
+[vanilla_bilstm] epoch 33/40  train=0.04068  val=0.03774  lr=6.3e-05  53s  *best*
+[vanilla_bilstm] epoch 34/40  train=0.04062  val=0.03773  lr=6.3e-05  53s  *best*
+[vanilla_bilstm] epoch 35/40  train=0.04060  val=0.03770  lr=6.3e-05  53s  *best*
+[vanilla_bilstm] epoch 36/40  train=0.04037  val=0.03767  lr=6.3e-05  53s  *best*
+[vanilla_bilstm] epoch 37/40  train=0.04057  val=0.03768  lr=6.3e-05  53s
+[vanilla_bilstm] epoch 38/40  train=0.04068  val=0.03768  lr=3.1e-05  53s
+[vanilla_bilstm] epoch 39/40  train=0.04020  val=0.03769  lr=3.1e-05  53s
+[vanilla_bilstm] epoch 40/40  train=0.04051  val=0.03769  lr=1.6e-05  53s
+
+=== Attn-BiLSTM, no skip (ablation)  (144,772 parameters) ===
+[attn_no_skip] epoch  1/40  train=0.06053  val=0.04537  lr=1.0e-03  57s  *best*
+[attn_no_skip] epoch  2/40  train=0.05112  val=0.04343  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch  3/40  train=0.04921  val=0.04215  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch  4/40  train=0.04790  val=0.04174  lr=1.0e-03  57s  *best*
+[attn_no_skip] epoch  5/40  train=0.04689  val=0.04134  lr=1.0e-03  57s  *best*
+[attn_no_skip] epoch  6/40  train=0.04629  val=0.04077  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch  7/40  train=0.04563  val=0.04045  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch  8/40  train=0.04540  val=0.04039  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch  9/40  train=0.04515  val=0.04025  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 10/40  train=0.04477  val=0.03982  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 11/40  train=0.04461  val=0.03981  lr=1.0e-03  58s  *best*
+[attn_no_skip] epoch 12/40  train=0.04423  val=0.04003  lr=1.0e-03  58s
+[attn_no_skip] epoch 13/40  train=0.04417  val=0.03982  lr=5.0e-04  58s
+[attn_no_skip] epoch 14/40  train=0.04344  val=0.03926  lr=5.0e-04  58s  *best*
+[attn_no_skip] epoch 15/40  train=0.04327  val=0.03929  lr=5.0e-04  58s
+[attn_no_skip] epoch 16/40  train=0.04292  val=0.03918  lr=5.0e-04  58s  *best*
+[attn_no_skip] epoch 17/40  train=0.04304  val=0.03901  lr=5.0e-04  58s  *best*
+[attn_no_skip] epoch 18/40  train=0.04248  val=0.03898  lr=5.0e-04  58s  *best*
+[attn_no_skip] epoch 19/40  train=0.04274  val=0.03883  lr=5.0e-04  58s  *best*
+[attn_no_skip] epoch 20/40  train=0.04261  val=0.03881  lr=5.0e-04  58s  *best*
+[attn_no_skip] epoch 21/40  train=0.04223  val=0.03892  lr=5.0e-04  58s
+[attn_no_skip] epoch 22/40  train=0.04249  val=0.03895  lr=2.5e-04  57s
+[attn_no_skip] epoch 23/40  train=0.04201  val=0.03857  lr=2.5e-04  58s  *best*
+[attn_no_skip] epoch 24/40  train=0.04188  val=0.03854  lr=2.5e-04  58s  *best*
+[attn_no_skip] epoch 25/40  train=0.04179  val=0.03857  lr=2.5e-04  58s
+[attn_no_skip] epoch 26/40  train=0.04171  val=0.03842  lr=2.5e-04  58s  *best*
+[attn_no_skip] epoch 27/40  train=0.04174  val=0.03845  lr=2.5e-04  57s
+[attn_no_skip] epoch 28/40  train=0.04160  val=0.03843  lr=1.3e-04  57s
+[attn_no_skip] epoch 29/40  train=0.04159  val=0.03836  lr=1.3e-04  58s  *best*
+[attn_no_skip] epoch 30/40  train=0.04123  val=0.03830  lr=1.3e-04  58s  *best*
+[attn_no_skip] epoch 31/40  train=0.04126  val=0.03832  lr=1.3e-04  57s
+[attn_no_skip] epoch 32/40  train=0.04131  val=0.03822  lr=1.3e-04  57s  *best*
+[attn_no_skip] epoch 33/40  train=0.04134  val=0.03823  lr=1.3e-04  58s
+[attn_no_skip] epoch 34/40  train=0.04129  val=0.03830  lr=6.3e-05  58s
+[attn_no_skip] epoch 35/40  train=0.04115  val=0.03820  lr=6.3e-05  58s  *best*
+[attn_no_skip] epoch 36/40  train=0.04095  val=0.03814  lr=6.3e-05  58s  *best*
+[attn_no_skip] epoch 37/40  train=0.04111  val=0.03812  lr=6.3e-05  58s  *best*
+[attn_no_skip] epoch 38/40  train=0.04122  val=0.03813  lr=6.3e-05  58s
+[attn_no_skip] epoch 39/40  train=0.04086  val=0.03814  lr=3.1e-05  58s
+[attn_no_skip] epoch 40/40  train=0.04106  val=0.03810  lr=3.1e-05  57s  *best*
+
+=== BiGRU  (110,595 parameters) ===
+[bigru] epoch  1/40  train=0.05254  val=0.04277  lr=1.0e-03  50s  *best*
+[bigru] epoch  2/40  train=0.04905  val=0.04185  lr=1.0e-03  50s  *best*
+[bigru] epoch  3/40  train=0.04781  val=0.04154  lr=1.0e-03  50s  *best*
+[bigru] epoch  4/40  train=0.04700  val=0.04065  lr=1.0e-03  50s  *best*
+[bigru] epoch  5/40  train=0.04646  val=0.04052  lr=1.0e-03  50s  *best*
+[bigru] epoch  6/40  train=0.04606  val=0.03993  lr=1.0e-03  50s  *best*
+[bigru] epoch  7/40  train=0.04550  val=0.03960  lr=1.0e-03  50s  *best*
+[bigru] epoch  8/40  train=0.04535  val=0.03978  lr=1.0e-03  50s
+[bigru] epoch  9/40  train=0.04525  val=0.03955  lr=1.0e-03  50s  *best*

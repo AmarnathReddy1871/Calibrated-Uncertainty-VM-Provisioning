@@ -1,0 +1,10 @@
+model,target,MAE,RMSE
+Attention-BiLSTM (ours),cpu_usage,0.0050614662,0.01967415
+Attention-BiLSTM (ours),mem_usage,0.0020039459,0.002664268
+Attention-BiLSTM (ours),net_rx,0.0005570534,0.0008619742
+Naive Persistence,cpu_usage,0.0034904517,0.022978062
+Naive Persistence,mem_usage,0.00033747056,0.0020447152
+Naive Persistence,net_rx,3.823061e-05,0.00046993472
+Moving Average,cpu_usage,0.0115995975,0.053093817
+Moving Average,mem_usage,0.0006885203,0.0035886155
+Moving Average,net_rx,4.8871058e-05,0.00040947122
